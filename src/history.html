@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>History</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="history.css" />
+  </head>
+  <body data-theme="horizon">
+    <main class="history-page">
+      <header class="page-header">
+        <div>
+          <h1>History</h1>
+          <p class="subtitle">Your recent website visits, saved on this device.</p>
+        </div>
+        <button id="clear-history" class="surface-button danger" type="button">Clear history</button>
+      </header>
+
+      <div class="search-row">
+        <label class="search-wrap" for="history-search">
+          <svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="7" cy="7" r="4.5" />
+            <path d="M10.4 10.4L13.8 13.8" />
+          </svg>
+          <input id="history-search" type="search" placeholder="Search history" autocomplete="off" aria-label="Search history" />
+        </label>
+        <span id="history-count" class="history-count"></span>
+      </div>
+
+      <p id="history-status" class="status" role="status" hidden></p>
+      <div id="history-list" class="history-list"></div>
+    </main>
+    <script src="history.js"></script>
+  </body>
+</html>

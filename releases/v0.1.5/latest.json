@@ -1,0 +1,10 @@
+﻿{
+    "version":  "0.1.5",
+    "notes":  "MiniBrowser 0.1.5",
+    "platforms":  {
+                      "windows-x86_64":  {
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTYUw2aWdnRWVKUHRNOExDb2JyQ0RnVDhSZFQzdW9FNFpEdFBQZG5kRXg3M21EU3ArOUpUaTg2ZFRSWnRDTUpXL3BQTDFiMldZSXpkRU45R2FJOVFWU2x5bC9wVElIK1FnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzEwMjE5CWZpbGU6TWluaUJyb3dzZXJfMC4xLjVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMS41Cm5XdkZQT0tRSGlnYWtSOVA1S3ZraXpmSkVld3JnM010NFdEeEVJVkMvLytqR2RyVENMMS9qZ3hGeUpjRzJ3WHg1UDRNakMreFJFNnE1N2JINnJQSERBPT0K",
+                                             "url":  "https://github.com/ademboo5153H/minibrowser-updates/releases/download/v0.1.5/MiniBrowser_0.1.5_x64-setup.exe"
+                                         }
+                  }
+}

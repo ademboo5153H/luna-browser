@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luna</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="horizon">
+  <header id="chrome-top" class="chrome-top" role="banner">
+    <!-- Row 1: Tab Bar -->
+    <div class="tabbar-row">
+      <img class="brand-badge" src="brand-logo.png" alt="Luna" title="Luna" draggable="false" />
+      <div class="tabs-wrapper">
+        <div id="tab-strip" class="tab-strip" role="tablist" aria-label="Tabs"></div>
+        <button id="btn-new-tab" class="icon-btn tab-add-btn" type="button" title="New Tab (Ctrl+T)" aria-label="New Tab">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M8 3.25v9.5M3.25 8h9.5" />
+          </svg>
+        </button>
+      </div>
+      <span id="status-pill" class="status-pill" aria-live="polite" hidden></span>
+      <div class="titlebar-drag-region" aria-hidden="true"></div>
+      <div class="window-controls" role="group" aria-label="Window controls">
+        <button id="btn-window-minimize" class="window-control" type="button" title="Minimize" aria-label="Minimize">
+          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8h10" /></svg>
+        </button>
+        <button id="btn-window-maximize" class="window-control" type="button" title="Maximize" aria-label="Maximize">
+          <svg class="maximize-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="0.5" /></svg>
+          <svg class="restore-icon" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 5V3h8v8h-2M3 5h8v8H3z" /></svg>
+        </button>
+        <button id="btn-window-close" class="window-control window-control-close" type="button" title="Close" aria-label="Close">
+          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Row 2: Navigation & Omnibox Toolbar -->
+    <div class="toolbar-row">
+      <div class="nav-controls" role="group" aria-label="Navigation">
+        <button id="btn-back" class="icon-btn" type="button" title="Back" aria-label="Back">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.5 3.5L6 8l4.5 4.5" />
+          </svg>
+        </button>
+        <button id="btn-forward" class="icon-btn" type="button" title="Forward" aria-label="Forward">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5.5 3.5L10 8l-4.5 4.5" />
+          </svg>
+        </button>
+        <button id="btn-reload" class="icon-btn" type="button" title="Reload (Ctrl+R)" aria-label="Reload">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 8a5 5 0 1 1-1.35-3.42" />
+            <path d="M13 2.75v2.75h-2.75" />
+          </svg>
+        </button>
+        <button id="btn-home" class="icon-btn" type="button" title="Home Page" aria-label="Home Page">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.5 7.5L8 3l5.5 4.5" />
+            <path d="M4.2 6.8V13h7.6V6.8" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="omnibox-form" class="omnibox-form" autocomplete="off">
+        <div class="omnibox-wrap">
+          <span id="omnibox-security" class="omnibox-lead" title="Search or web address" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="7" cy="7" r="4.3" />
+              <path d="M10.4 10.4L13.5 13.5" />
+            </svg>
+          </span>
+          <input
+            id="omnibox"
+            class="omnibox"
+            type="text"
+            spellcheck="false"
+            placeholder="Search or Type URL (Ctrl+L)"
+            aria-label="Address bar"
+          />
+          <button
+            id="btn-bookmark-star"
+            class="omnibox-star-btn"
+            type="button"
+            title="Bookmark this website (Ctrl+D)"
+            aria-label="Bookmark this website"
+          >
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+              <path d="M8 2.1l1.82 3.69 4.08.59-2.95 2.88.7 4.06L8 11.4l-3.65 1.92.7-4.06-2.95-2.88 4.08-.59z" />
+            </svg>
+          </button>
+        </div>
+      </form>
+
+      <div class="utility-controls" role="group" aria-label="Browser tools">
+        <button id="btn-zoom" class="zoom-pill" type="button" title="Reset Zoom (Ctrl+0)" hidden>100%</button>
+        <button id="btn-shield" class="shield-pill" type="button" title="Ad &amp; Tracker Blocker — click for Settings" aria-label="Ad Blocker">
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 2.2L3.2 4.1v3.7c0 3 2 5.3 4.8 6.1 2.8-.8 4.8-3.1 4.8-6.1V4.1L8 2.2z" />
+          </svg>
+          <span id="shield-count">0</span>
+        </button>
+        <button id="btn-history" class="icon-btn" type="button" title="History (Ctrl+H)" aria-label="History">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.3 7.1A5.8 5.8 0 1 1 2.2 9" />
+            <path d="M2.3 3.6v3.6h3.6M8 4.5V8l2.3 1.5" />
+          </svg>
+        </button>
+        <button id="btn-bookmarks-toggle" class="icon-btn" type="button" title="Toggle Bookmarks Bar (Ctrl+Shift+B)" aria-label="Toggle Bookmarks Bar">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.2 2.5h7.6a.7.7 0 0 1 .7.7v10.3L8 10.7l-4.5 2.8V3.2a.7.7 0 0 1 .7-.7z" />
+          </svg>
+        </button>
+        <button id="btn-downloads" class="icon-btn" type="button" title="Downloads" aria-label="Downloads">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 2.5v7.5" />
+            <path d="M4.75 7.25L8 10.5l3.25-3.25" />
+            <path d="M3 13h10" />
+          </svg>
+        </button>
+        <button id="btn-settings" class="icon-btn" type="button" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="8" r="2.25" />
+            <path d="M8 2v1.3M8 12.7V14M2 8h1.3M12.7 8H14M3.76 3.76l.92.92M11.32 11.32l.92.92M12.24 3.76l-.92.92M4.68 11.32l-.92.92" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Row 3: Bookmarks Bar -->
+    <nav id="bookmarks-bar" class="bookmarks-bar" aria-label="Bookmarks bar"></nav>
+  </header>
+
+  <!-- Inline Bookmark Editor Bar (pushes child WebView down so nothing clips) -->
+  <section id="bookmark-editor-bar" class="bookmark-editor-bar" aria-label="Save bookmark" hidden>
+    <form id="bookmark-editor-form" class="bookmark-editor-form" autocomplete="off">
+      <span class="bm-editor-label">Bookmark</span>
+      <input id="bm-title-input" class="bm-title-input" type="text" placeholder="Website title" aria-label="Bookmark title" />
+      <label class="bm-pin-label">
+        <input id="bm-pin-home" type="checkbox" />
+        <span>Also save to Home Page</span>
+      </label>
+      <div class="bm-editor-actions">
+        <button id="btn-bm-save" class="perm-btn perm-allow" type="submit">Save</button>
+        <button id="btn-bm-remove" class="perm-btn perm-deny" type="button">Remove</button>
+        <button id="btn-bm-close" class="icon-btn find-btn" type="button" title="Close" aria-label="Close bookmark bar">
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M4 4l8 8M12 4l-8 8" />
+          </svg>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section id="permission-bar" class="permission-bar" role="region" aria-label="Site permission request" hidden>
+    <div class="permission-info">
+      <span class="permission-badge">Permission</span>
+      <span id="permission-text" class="permission-text"></span>
+    </div>
+    <div class="permission-actions">
+      <button id="btn-perm-allow" class="perm-btn perm-allow" type="button">Allow</button>
+      <button id="btn-perm-deny" class="perm-btn perm-deny" type="button">Deny</button>
+      <button id="btn-perm-close" class="icon-btn find-btn" type="button" title="Dismiss" aria-label="Dismiss permission request">
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M4 4l8 8M12 4l-8 8" />
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <section id="findbar" class="findbar" aria-label="Find in page" hidden>
+    <form id="find-form" class="find-form" autocomplete="off">
+      <input
+        id="find-input"
+        class="find-input"
+        type="text"
+        spellcheck="false"
+        placeholder="Find in page..."
+        aria-label="Find in page"
+      />
+      <button id="btn-find-prev" class="icon-btn find-btn" type="button" title="Previous match (Shift+Enter)" aria-label="Previous match">
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 10L8 5.5l4.5 4.5" />
+        </svg>
+      </button>
+      <button id="btn-find-next" class="icon-btn find-btn" type="submit" title="Next match (Enter)" aria-label="Next match">
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 6L8 10.5L12.5 6" />
+        </svg>
+      </button>
+      <button id="btn-find-close" class="icon-btn find-btn" type="button" title="Close (Esc)" aria-label="Close find bar">
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M4 4l8 8M12 4l-8 8" />
+        </svg>
+      </button>
+    </form>
+  </section>
+
+  <div class="workspace-row">
+    <main class="content-backdrop" aria-hidden="true"></main>
+    <aside id="downloads-drawer" class="downloads-drawer" aria-label="Downloads" hidden>
+      <div class="drawer-header">
+        <span class="drawer-title">Downloads</span>
+        <div class="drawer-actions">
+          <button id="btn-downloads-clear" class="drawer-link-btn" type="button" title="Clear finished downloads">Clear</button>
+          <button id="btn-downloads-close" class="icon-btn find-btn" type="button" title="Close" aria-label="Close downloads drawer">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <path d="M4 4l8 8M12 4l-8 8" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="downloads-list" class="downloads-list"></div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <main class="settings-page">
+      <header class="page-header">
+        <div>
+          <h1>Settings</h1>
+          <p class="subtitle">Manage how Luna works on this device.</p>
+        </div>
+        <div id="save-status" class="save-status" aria-live="polite">Loaded</div>
+      </header>
+
+      <div class="settings-layout">
+        <nav class="settings-nav" aria-label="Settings sections">
+          <button type="button" data-section="search">Search engine</button>
+          <button type="button" data-section="downloads">Downloads</button>
+          <button type="button" data-section="performance">Memory saver</button>
+          <button type="button" data-section="blocking">Ads and trackers</button>
+          <button type="button" data-section="startup">On startup</button>
+          <button type="button" data-section="default-browser">Default browser</button>
+          <button type="button" data-section="permissions">Site permissions</button>
+          <button type="button" data-section="updates">About and updates</button>
+        </nav>
+        <section class="settings-grid">
+          <article class="setting-card" id="search">
+            <div class="card-head">
+              <h2>Search engine</h2>
+              <p>Choose the search engine used in the address bar.</p>
+            </div>
+            <div class="card-control">
+              <label for="default-search-engine">Search engine</label>
+              <select id="default-search-engine">
+                <option value="google">Google</option>
+                <option value="duckduckgo">DuckDuckGo</option>
+                <option value="brave">Brave Search</option>
+              </select>
+            </div>
+          </article>
+
+          <article class="setting-card" id="downloads">
+            <div class="card-head">
+              <h2>Downloads</h2>
+              <p>Choose where files are saved and how downloads run.</p>
+            </div>
+            <div class="card-control two-col">
+              <div class="field">
+                <label for="download-dir">Download folder</label>
+                <div class="inline-row">
+                  <input
+                    id="download-dir"
+                    type="text"
+                    placeholder="C:\Users\...\Downloads"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <button id="btn-save-dir" type="button" class="surface-button">Apply</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="download-threads">Parallel downloads</label>
+                <select id="download-threads">
+                  <option value="0">Off</option>
+                  <option value="4">4 connections</option>
+                  <option value="8">8 connections</option>
+                </select>
+              </div>
+            </div>
+          </article>
+
+          <article class="setting-card" id="performance">
+            <div class="card-head">
+              <h2>Memory saver</h2>
+              <p>Reduce memory use for inactive tabs. Tabs playing audio stay active.</p>
+            </div>
+            <div class="card-control">
+              <label class="toggle-label" for="ultra-saver-enabled">
+                <input id="ultra-saver-enabled" type="checkbox" />
+                <span>Ultra-Saver mode (pause inactive tabs after 10s, unload after 2 min)</span>
+              </label>
+              <div class="two-col">
+                <div class="field">
+                  <label for="soft-sleep-secs">Pause inactive tabs</label>
+                  <select id="soft-sleep-secs">
+                    <option value="0">Off</option>
+                    <option value="30">30 seconds</option>
+                    <option value="60">1 minute</option>
+                    <option value="180">3 minutes</option>
+                    <option value="300">5 minutes</option>
+                    <option value="600">10 minutes</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="hard-unload-secs">Unload inactive tabs</label>
+                  <select id="hard-unload-secs">
+                    <option value="0">Off</option>
+                    <option value="300">5 minutes</option>
+                    <option value="600">10 minutes</option>
+                    <option value="900">15 minutes</option>
+                    <option value="1200">20 minutes</option>
+                    <option value="1800">30 minutes</option>
+                    <option value="3600">60 minutes</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="setting-card" id="blocking">
+            <div class="card-head">
+              <h2>Ads and trackers</h2>
+              <p>Manage blocking and update the filter lists.</p>
+            </div>
+            <div class="card-control">
+              <div class="adblock-row">
+                <label class="toggle-label" for="adblock-enabled">
+                  <input id="adblock-enabled" type="checkbox" />
+                  <span>Enable Ad &amp; Tracker Blocker</span>
+                </label>
+                <button id="btn-update-filters" type="button" class="surface-button primary">
+                  Update filter lists
+                </button>
+              </div>
+              <div class="meta-row">
+                <span>Lists loaded: <strong id="adblock-lists">0</strong></span>
+                <span>Blocked this session: <strong id="adblock-blocked">0</strong></span>
+                <span>Last updated: <strong id="adblock-updated">Never</strong></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="setting-card" id="startup">
+            <div class="card-head">
+              <h2>On startup</h2>
+              <p>Choose what opens when you launch Luna.</p>
+            </div>
+            <div class="card-control">
+              <label for="startup-behavior">On startup</label>
+              <select id="startup-behavior">
+                <option value="new_tab">Open New Tab (Homepage)</option>
+                <option value="restore_previous">Restore Previous Tabs</option>
+              </select>
+            </div>
+          </article>
+
+          <article class="setting-card" id="default-browser">
+            <div class="card-head">
+              <h2>Default browser</h2>
+              <p>Make Luna your default browser for links and HTML files in Windows.</p>
+            </div>
+            <div class="card-control permission-row">
+              <span id="default-browser-status" class="perm-summary">Checking status...</span>
+              <button id="btn-set-default-browser" type="button" class="surface-button primary">
+                Set as default
+              </button>
+            </div>
+          </article>
+
+          <article class="setting-card" id="permissions">
+            <div class="card-head">
+              <h2>Site permissions</h2>
+              <p>Clear saved decisions for camera, microphone, location, and notifications.</p>
+            </div>
+            <div class="card-control permission-row">
+              <span id="permissions-summary" class="perm-summary">0 saved site rules</span>
+              <button id="btn-reset-permissions" type="button" class="surface-button danger">
+                Reset site permissions
+              </button>
+            </div>
+          </article>
+
+          <article class="setting-card" id="updates">
+            <div class="card-head">
+              <h2>About and updates</h2>
+              <p>Check for a new version of Luna.</p>
+            </div>
+            <div class="card-control">
+              <p id="update-status" class="update-status" role="status" aria-live="polite">Ready to check for updates.</p>
+              <p id="update-notes" class="update-notes" hidden></p>
+              <div class="inline-row">
+                <button id="btn-check-updates" type="button" class="surface-button">Check for updates</button>
+                <button id="btn-install-update" type="button" class="surface-button primary" hidden>Install update</button>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+    <script src="settings.js"></script>
+  </body>
+</html>

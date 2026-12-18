@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="horizon">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Tab</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="newtab.css" />
+  </head>
+  <body data-theme="horizon">
+    <main class="home-page">
+      <header class="home-hero">
+        <img src="brand-logo.png" width="54" height="54" alt="" class="home-logo" />
+        <h1>Luna</h1>
+      </header>
+      <form id="hero-search-form" class="hero-search-form" autocomplete="off">
+        <div class="hero-search-pill">
+          <span class="search-lead-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <circle cx="7" cy="7" r="4.5" />
+              <path d="M10.5 10.5L13.8 13.8" />
+            </svg>
+          </span>
+          <input
+            id="hero-search-input"
+            class="hero-search-input"
+            type="text"
+            spellcheck="false"
+            placeholder="Search or enter a URL"
+            aria-label="Search the web"
+          />
+          <select id="engine-select" class="engine-select" aria-label="Default search engine" title="Change search engine">
+            <option value="google">Google</option>
+            <option value="duckduckgo">DuckDuckGo</option>
+            <option value="brave">Brave</option>
+          </select>
+          <button class="hero-search-btn" type="submit" title="Search" aria-label="Search">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.5 8h9" />
+              <path d="M8.8 4.2L12.6 8l-3.8 3.8" />
+            </svg>
+          </button>
+        </div>
+      </form>
+
+      <!-- Favorites (Quick Links) -->
+      <section id="section-favorites" class="content-section" aria-label="Favorites">
+        <div id="quick-links-grid" class="favorites-grid"></div>
+      </section>
+
+      <div class="activity-bar">
+        <nav class="activity-nav" aria-label="New Tab activity">
+          <button id="chip-history" type="button" aria-pressed="true">Recent visits</button>
+          <button id="chip-bookmarks" type="button" aria-pressed="false">Bookmarks <span id="bookmarks-count"></span></button>
+        </nav>
+        <button id="btn-view-all-history" class="section-action-link" type="button">View history</button>
+      </div>
+      <section id="section-recent" class="content-section" aria-label="Recent visits">
+        <div id="recent-grid" class="recent-cards-grid"></div>
+      </section>
+
+      <!-- Saved Bookmarks -->
+      <section id="section-bookmarks" class="content-section" aria-label="Saved bookmarks" hidden>
+        <div id="bookmarks-grid" class="favorites-grid"></div>
+      </section>
+      <footer class="home-footer">
+        <label class="theme-picker">
+          <span>Theme</span>
+          <select id="theme-select">
+            <option value="horizon">Horizon Light</option>
+            <option value="midnight">Midnight Dark</option>
+            <option value="obsidian">Obsidian Neon</option>
+            <option value="espresso">Warm Espresso</option>
+          </select>
+        </label>
+      </footer>
+    </main>
+
+    <!-- Add / Edit Quick Link Modal -->
+    <dialog id="shortcut-modal" class="modal-card" aria-labelledby="modal-title">
+        <h3 id="modal-title">Add favorite</h3>
+        <form id="shortcut-form" class="modal-form" autocomplete="off">
+          <div class="modal-field">
+            <label for="shortcut-name">Name</label>
+            <input id="shortcut-name" type="text" placeholder="e.g. GitHub" required autofocus />
+          </div>
+          <div class="modal-field">
+            <label for="shortcut-url">URL</label>
+            <input id="shortcut-url" type="text" placeholder="https://github.com" required />
+          </div>
+          <p id="modal-error" class="modal-error" hidden></p>
+          <div class="modal-actions">
+            <button id="btn-modal-cancel" class="surface-button" type="button">Cancel</button>
+            <button id="btn-modal-save" class="surface-button primary" type="submit">Save</button>
+          </div>
+        </form>
+    </dialog>
+
+    <script src="newtab.js"></script>
+  </body>
+</html>

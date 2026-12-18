@@ -1,0 +1,99 @@
+:root {
+  color-scheme: light;
+  --canvas: #f6f7f9;
+  --panel: #fff;
+  --inset: #eef1f5;
+  --hover: #e8edf3;
+  --line: #d8dee7;
+  --ink: #182332;
+  --muted: #505d70;
+  --primary: #235bbc;
+  --on-primary: #fff;
+  --tint: #e7eefb;
+  --chrome: #e4e9f0;
+  --positive: #176940;
+  --negative: #aa2633;
+  --font: "Segoe UI", system-ui, sans-serif;
+}
+
+:root[data-theme="midnight"], body[data-theme="midnight"] {
+  color-scheme: dark;
+  --canvas: #141a24;
+  --panel: #202938;
+  --inset: #151c28;
+  --hover: #2b384d;
+  --line: #37465a;
+  --ink: #edf2fa;
+  --muted: #acb9cc;
+  --primary: #91baff;
+  --on-primary: #101f36;
+  --tint: #253951;
+  --chrome: #171f2c;
+  --positive: #8cd9ab;
+  --negative: #ffa9b0;
+}
+
+:root[data-theme="obsidian"], body[data-theme="obsidian"] {
+  color-scheme: dark;
+  --canvas: #17171d;
+  --panel: #24242e;
+  --inset: #191921;
+  --hover: #353442;
+  --line: #424252;
+  --ink: #f0eff6;
+  --muted: #bcb9cd;
+  --primary: #c3b1ff;
+  --on-primary: #281548;
+  --tint: #3a2f54;
+  --chrome: #1b1a22;
+  --positive: #8cd9ab;
+  --negative: #ffa9b0;
+}
+
+:root[data-theme="espresso"], body[data-theme="espresso"] {
+  color-scheme: dark;
+  --canvas: #211b18;
+  --panel: #302620;
+  --inset: #241c18;
+  --hover: #43352e;
+  --line: #534137;
+  --ink: #f5eee8;
+  --muted: #cebdb0;
+  --primary: #ffb37d;
+  --on-primary: #3a1b0a;
+  --tint: #4c3122;
+  --chrome: #261e1a;
+  --positive: #96d9ab;
+  --negative: #ffa9a5;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--canvas); font: 14px/1.5 var(--font); }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.surface-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.surface-button:hover:not(:disabled) { background: var(--hover); }
+.surface-button:disabled { opacity: .55; }
+.surface-button.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.surface-button.primary:hover:not(:disabled) { filter: brightness(.91); background: var(--primary); }
+.surface-button.danger { color: var(--negative); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+}
